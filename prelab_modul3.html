@@ -1,0 +1,612 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <title>Jawaban Pre-Lab Modul 3 - Kurnia Jahit</title>
+  <style>
+    body {
+      font-family: Arial, Helvetica, sans-serif;
+      line-height: 1.6;
+      color: #111;
+      margin: 40px;
+    }
+    h1 {
+      font-size: 20pt;
+      text-align: center;
+      margin-bottom: 5px;
+      color: #0f172a;
+    }
+    h2 {
+      font-size: 14pt;
+      text-align: center;
+      margin-top: 0;
+      margin-bottom: 25px;
+      color: #475569;
+      font-weight: normal;
+    }
+    h3 {
+      font-size: 13pt;
+      color: #1e293b;
+      border-bottom: 2px solid #2563eb;
+      padding-bottom: 4px;
+      margin-top: 25px;
+      margin-bottom: 12px;
+    }
+    h4 {
+      font-size: 11pt;
+      color: #0f172a;
+      margin-top: 15px;
+      margin-bottom: 6px;
+    }
+    p, li {
+      font-size: 11pt;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 10px;
+      margin-bottom: 20px;
+      font-size: 10pt;
+    }
+    th, td {
+      border: 1px solid #333333;
+      padding: 8px 10px;
+      text-align: left;
+      vertical-align: middle;
+    }
+    th {
+      background-color: #e2e8f0;
+      color: #0f172a;
+      font-weight: bold;
+    }
+    tr:nth-child(even) td {
+      background-color: #f8fafc;
+    }
+    .text-center {
+      text-align: center;
+    }
+    .bold {
+      font-weight: bold;
+    }
+    .highlight {
+      background-color: #fef3c7 !important;
+      font-weight: bold;
+    }
+    ul, ol {
+      margin-top: 5px;
+      margin-bottom: 15px;
+      padding-left: 25px;
+    }
+    .formula-box {
+      background-color: #f1f5f9;
+      border-left: 4px solid #2563eb;
+      padding: 10px 15px;
+      margin: 10px 0;
+      font-size: 10.5pt;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>LEMBAR KERJA PRE-LAB MODUL 3</h1>
+  <h2>Black Box Functional Testing &mdash; Sistem Operasional & Kasir "Kurnia Jahit"</h2>
+
+  <hr style="border: 0; border-top: 1px solid #cbd5e1; margin-bottom: 20px;">
+
+  <h3>A. REVIEW TEST BASIS (Sheet: 01_Proyek)</h3>
+  
+  <h4>1. Identitas Proyek dan Fitur Terpilih</h4>
+  <ul>
+    <li><b>Nama Sistem / Aplikasi:</b> Sistem Informasi Kasir & Operasional Toko Jahit &ldquo;Kurnia Jahit&rdquo;</li>
+    <li><b>Feature Set ID:</b> FS-002 (Manajemen Katalog Kain & Barang)</li>
+    <li><b>Traceability Requirement:</b> RQ-004 (Pengelolaan Stok Katalog Produk)</li>
+    <li><b>Halaman / Antarmuka Diuji:</b> Formulir Tambah & Edit Produk Katalog (<code>/penjual/katalog</code>)</li>
+  </ul>
+
+  <h4>2. Spesifikasi Variabel Masukan Independen (n = 3)</h4>
+  <p>Fitur penambahan dan pengeditan barang katalog melibatkan 3 variabel numerik integer yang berdiri sendiri:</p>
+  <ol>
+    <li><b>Variabel a (price_retail):</b> Harga eceran barang dalam satuan Rupiah (Rp).</li>
+    <li><b>Variabel b (price_wholesale):</b> Harga grosir barang dalam satuan Rupiah (Rp).</li>
+    <li><b>Variabel c (stock):</b> Jumlah stok fisik barang yang tersedia dalam satuan unit/pcs.</li>
+  </ol>
+
+  <h4>3. Aturan Domain dan Batasan Nilai (Domain Rules)</h4>
+  <table border="1" cellpadding="6" cellspacing="0" style="border-collapse:collapse; width:100%;">
+    <thead>
+      <tr style="background-color: #e2e8f0;">
+        <th style="width: 15%; text-align: center;">Kode Aturan</th>
+        <th style="width: 35%;">Kondisi / Batasan Nilai</th>
+        <th style="width: 50%;">Keterangan & Logika Bisnis</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td style="text-align: center; font-weight: bold;">R1</td>
+        <td>1.000 &le; price_retail &le; 500.000</td>
+        <td>Harga eceran sah berada pada rentang batas Rp 1.000 hingga Rp 500.000 per meter/pcs.</td>
+      </tr>
+      <tr>
+        <td style="text-align: center; font-weight: bold;">R2</td>
+        <td>1.000 &le; price_wholesale &le; 500.000</td>
+        <td>Harga grosir sah berada pada rentang batas Rp 1.000 hingga Rp 500.000 per roll/lusin.</td>
+      </tr>
+      <tr>
+        <td style="text-align: center; font-weight: bold;">R3</td>
+        <td>0 &le; stock &le; 1.000</td>
+        <td>Kapasitas penyimpanan stok barang di etalase/gudang toko adalah 0 hingga 1.000 unit.</td>
+      </tr>
+      <tr>
+        <td style="text-align: center; font-weight: bold;">R4</td>
+        <td>price_wholesale &le; price_retail</td>
+        <td>Aturan Logika Bisnis: Harga jual grosir tidak boleh lebih mahal daripada harga jual eceran.</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h4>4. Klasifikasi Kelas Luaran (Output Classes)</h4>
+  <ul>
+    <li><b>Valid - Normal Product:</b> Seluruh nilai berada dalam rentang sah dan harga grosir &le; harga eceran. Produk berhasil tersimpan ke katalog.</li>
+    <li><b>Valid - Out of Stock:</b> Seluruh nilai sah dengan stok bernilai 0. Produk tersimpan dengan label status &ldquo;Stok Habis&rdquo;.</li>
+    <li><b>Valid Range, Violate Business Rule:</b> Nilai berada dalam rentang angka sah, namun harga grosir &gt; harga eceran. Sistem memunculkan notifikasi peringatan.</li>
+    <li><b>Invalid Input:</b> Nilai masukan berada di luar rentang sah (&lt; Min atau &gt; Max). Sistem menolak penyimpanan dan memunculkan pesan error validasi.</li>
+  </ul>
+
+  <br>
+
+  <h3>B. DERIVASI BOUNDARY VALUE ANALYSIS (Sheet: 02_BVA)</h3>
+
+  <h4>1. Penentuan Nilai Batas Tradisional (5 Boundary Values)</h4>
+  <p>Sesuai standar BVA konseptual, tiap variabel masukan diidentifikasi berdasarkan 5 titik nilai batas:</p>
+  <table border="1" cellpadding="6" cellspacing="0" style="border-collapse:collapse; width:100%;">
+    <thead>
+      <tr style="background-color: #e2e8f0;">
+        <th style="width: 15%; text-align: center;">Nilai Batas</th>
+        <th style="width: 40%;">Makna Konseptual</th>
+        <th style="width: 15%; text-align: center;">Harga Eceran (a)</th>
+        <th style="width: 15%; text-align: center;">Harga Grosir (b)</th>
+        <th style="width: 15%; text-align: center;">Stok Barang (c)</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td style="text-align: center; font-weight: bold;">Min</td>
+        <td>Nilai batas minimum sah yang diterima sistem</td>
+        <td style="text-align: center;">Rp 1.000</td>
+        <td style="text-align: center;">Rp 1.000</td>
+        <td style="text-align: center;">0</td>
+      </tr>
+      <tr>
+        <td style="text-align: center; font-weight: bold;">Min+</td>
+        <td>Satu langkah di atas batas minimum</td>
+        <td style="text-align: center;">Rp 1.001</td>
+        <td style="text-align: center;">Rp 1.001</td>
+        <td style="text-align: center;">1</td>
+      </tr>
+      <tr style="background-color: #eff6ff;">
+        <td style="text-align: center; font-weight: bold;">Nominal</td>
+        <td>Nilai tengah wajar tanpa hubungan khusus ke batas</td>
+        <td style="text-align: center; font-weight: bold;">Rp 250.000</td>
+        <td style="text-align: center; font-weight: bold;">Rp 200.000</td>
+        <td style="text-align: center; font-weight: bold;">100</td>
+      </tr>
+      <tr>
+        <td style="text-align: center; font-weight: bold;">Max-</td>
+        <td>Satu langkah di bawah batas maksimum</td>
+        <td style="text-align: center;">Rp 499.999</td>
+        <td style="text-align: center;">Rp 499.999</td>
+        <td style="text-align: center;">999</td>
+      </tr>
+      <tr>
+        <td style="text-align: center; font-weight: bold;">Max</td>
+        <td>Nilai batas maksimum sah yang diterima sistem</td>
+        <td style="text-align: center;">Rp 500.000</td>
+        <td style="text-align: center;">Rp 500.000</td>
+        <td style="text-align: center;">1.000</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h4>2. Penurunan Mekanis 15 Baris Kandidat (Raw Candidates) & Keputusan Deduplikasi</h4>
+  <p>Pengujian dilakukan menggunakan asumsi kesalahan tunggal (<i>Single-Fault Assumption</i>) di mana 1 variabel diubah ke 5 nilai batasnya secara bergiliran sementara variabel lainnya ditahan pada nilai Nominal:</p>
+  <table border="1" cellpadding="6" cellspacing="0" style="border-collapse:collapse; width:100%;">
+    <thead>
+      <tr style="background-color: #e2e8f0;">
+        <th style="width: 8%; text-align: center;">Raw ID</th>
+        <th style="width: 15%; text-align: center;">Variasi Target</th>
+        <th style="width: 15%; text-align: center;">a (Eceran)</th>
+        <th style="width: 15%; text-align: center;">b (Grosir)</th>
+        <th style="width: 12%; text-align: center;">c (Stok)</th>
+        <th style="width: 20%;">Expected Output</th>
+        <th style="width: 15%;">Keputusan Deduplikasi</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td style="text-align: center;">1</td>
+        <td style="text-align: center;">Variasi a (Min)</td>
+        <td style="text-align: center; font-weight: bold;">1.000</td>
+        <td style="text-align: center;">200.000</td>
+        <td style="text-align: center;">100</td>
+        <td>Warning: Grosir &gt; Eceran</td>
+        <td style="font-weight: bold; color: green;">Keep</td>
+      </tr>
+      <tr>
+        <td style="text-align: center;">2</td>
+        <td style="text-align: center;">Variasi a (Min+)</td>
+        <td style="text-align: center; font-weight: bold;">1.001</td>
+        <td style="text-align: center;">200.000</td>
+        <td style="text-align: center;">100</td>
+        <td>Warning: Grosir &gt; Eceran</td>
+        <td style="font-weight: bold; color: green;">Keep</td>
+      </tr>
+      <tr style="background-color: #fef3c7;">
+        <td style="text-align: center;">3</td>
+        <td style="text-align: center;">Variasi a (Nominal)</td>
+        <td style="text-align: center; font-weight: bold;">250.000</td>
+        <td style="text-align: center;">200.000</td>
+        <td style="text-align: center;">100</td>
+        <td>Normal Product</td>
+        <td style="font-weight: bold; color: blue;">Keep: Nominal Utama</td>
+      </tr>
+      <tr>
+        <td style="text-align: center;">4</td>
+        <td style="text-align: center;">Variasi a (Max-)</td>
+        <td style="text-align: center; font-weight: bold;">499.999</td>
+        <td style="text-align: center;">200.000</td>
+        <td style="text-align: center;">100</td>
+        <td>Normal Product</td>
+        <td style="font-weight: bold; color: green;">Keep</td>
+      </tr>
+      <tr>
+        <td style="text-align: center;">5</td>
+        <td style="text-align: center;">Variasi a (Max)</td>
+        <td style="text-align: center; font-weight: bold;">500.000</td>
+        <td style="text-align: center;">200.000</td>
+        <td style="text-align: center;">100</td>
+        <td>Normal Product</td>
+        <td style="font-weight: bold; color: green;">Keep</td>
+      </tr>
+      <tr>
+        <td style="text-align: center;">6</td>
+        <td style="text-align: center;">Variasi b (Min)</td>
+        <td style="text-align: center;">250.000</td>
+        <td style="text-align: center; font-weight: bold;">1.000</td>
+        <td style="text-align: center;">100</td>
+        <td>Normal Product</td>
+        <td style="font-weight: bold; color: green;">Keep</td>
+      </tr>
+      <tr>
+        <td style="text-align: center;">7</td>
+        <td style="text-align: center;">Variasi b (Min+)</td>
+        <td style="text-align: center;">250.000</td>
+        <td style="text-align: center; font-weight: bold;">1.001</td>
+        <td style="text-align: center;">100</td>
+        <td>Normal Product</td>
+        <td style="font-weight: bold; color: green;">Keep</td>
+      </tr>
+      <tr style="background-color: #fee2e2;">
+        <td style="text-align: center;">8</td>
+        <td style="text-align: center;">Variasi b (Nominal)</td>
+        <td style="text-align: center;">250.000</td>
+        <td style="text-align: center; font-weight: bold;">200.000</td>
+        <td style="text-align: center;">100</td>
+        <td>Normal Product</td>
+        <td style="font-weight: bold; color: red;">Remove: Duplikat ID 3</td>
+      </tr>
+      <tr>
+        <td style="text-align: center;">9</td>
+        <td style="text-align: center;">Variasi b (Max-)</td>
+        <td style="text-align: center;">250.000</td>
+        <td style="text-align: center; font-weight: bold;">499.999</td>
+        <td style="text-align: center;">100</td>
+        <td>Warning: Grosir &gt; Eceran</td>
+        <td style="font-weight: bold; color: green;">Keep</td>
+      </tr>
+      <tr>
+        <td style="text-align: center;">10</td>
+        <td style="text-align: center;">Variasi b (Max)</td>
+        <td style="text-align: center;">250.000</td>
+        <td style="text-align: center; font-weight: bold;">500.000</td>
+        <td style="text-align: center;">100</td>
+        <td>Warning: Grosir &gt; Eceran</td>
+        <td style="font-weight: bold; color: green;">Keep</td>
+      </tr>
+      <tr>
+        <td style="text-align: center;">11</td>
+        <td style="text-align: center;">Variasi c (Min)</td>
+        <td style="text-align: center;">250.000</td>
+        <td style="text-align: center;">200.000</td>
+        <td style="text-align: center; font-weight: bold;">0</td>
+        <td>Out of Stock (Stok Habis)</td>
+        <td style="font-weight: bold; color: green;">Keep</td>
+      </tr>
+      <tr>
+        <td style="text-align: center;">12</td>
+        <td style="text-align: center;">Variasi c (Min+)</td>
+        <td style="text-align: center;">250.000</td>
+        <td style="text-align: center;">200.000</td>
+        <td style="text-align: center; font-weight: bold;">1</td>
+        <td>Normal Product (Low Stock)</td>
+        <td style="font-weight: bold; color: green;">Keep</td>
+      </tr>
+      <tr style="background-color: #fee2e2;">
+        <td style="text-align: center;">13</td>
+        <td style="text-align: center;">Variasi c (Nominal)</td>
+        <td style="text-align: center;">250.000</td>
+        <td style="text-align: center;">200.000</td>
+        <td style="text-align: center; font-weight: bold;">100</td>
+        <td>Normal Product</td>
+        <td style="font-weight: bold; color: red;">Remove: Duplikat ID 3</td>
+      </tr>
+      <tr>
+        <td style="text-align: center;">14</td>
+        <td style="text-align: center;">Variasi c (Max-)</td>
+        <td style="text-align: center;">250.000</td>
+        <td style="text-align: center;">200.000</td>
+        <td style="text-align: center; font-weight: bold;">999</td>
+        <td>Normal Product</td>
+        <td style="font-weight: bold; color: green;">Keep</td>
+      </tr>
+      <tr>
+        <td style="text-align: center;">15</td>
+        <td style="text-align: center;">Variasi c (Max)</td>
+        <td style="text-align: center;">250.000</td>
+        <td style="text-align: center;">200.000</td>
+        <td style="text-align: center; font-weight: bold;">1.000</td>
+        <td>Normal Product (Max Stock)</td>
+        <td style="font-weight: bold; color: green;">Keep</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="formula-box">
+    <b>Pembuktian Rumus 4n + 1:</b><br>
+    Jumlah variabel input independen: <b>n = 3</b><br>
+    Total baris mentah mekanis: 5 &times; n = 5 &times; 3 = <b>15 baris</b>.<br>
+    Tuple kombinasi nominal (250.000, 200.000, 100) muncul sebanyak n = 3 kali (pada ID 3, 8, dan 13).<br>
+    Jumlah duplikat yang dibuang: n - 1 = 3 - 1 = <b>2 duplikat</b>.<br>
+    Total kasus uji unik yang diperoleh: 5n - (n - 1) = <b>4n + 1 = 4(3) + 1 = 13 Kasus Uji</b>.
+  </div>
+
+  <h4>3. Tabel Akhir 13 Kasus Uji BVA Tradisional Unik</h4>
+  <table border="1" cellpadding="6" cellspacing="0" style="border-collapse:collapse; width:100%;">
+    <thead>
+      <tr style="background-color: #e2e8f0;">
+        <th style="width: 12%; text-align: center;">Test Case ID</th>
+        <th style="width: 18%; text-align: center;">Target Titik Batas</th>
+        <th style="width: 15%; text-align: center;">a (Eceran)</th>
+        <th style="width: 15%; text-align: center;">b (Grosir)</th>
+        <th style="width: 12%; text-align: center;">c (Stok)</th>
+        <th style="width: 28%;">Expected Output (Hasil Diharapkan)</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td style="text-align: center; font-weight: bold;">TC-BVA-01</td>
+        <td style="text-align: center;">a = Min</td>
+        <td style="text-align: center; font-weight: bold;">1.000</td>
+        <td style="text-align: center;">200.000</td>
+        <td style="text-align: center;">100</td>
+        <td>Warning: Harga grosir melebihi harga eceran</td>
+      </tr>
+      <tr>
+        <td style="text-align: center; font-weight: bold;">TC-BVA-02</td>
+        <td style="text-align: center;">a = Min+</td>
+        <td style="text-align: center; font-weight: bold;">1.001</td>
+        <td style="text-align: center;">200.000</td>
+        <td style="text-align: center;">100</td>
+        <td>Warning: Harga grosir melebihi harga eceran</td>
+      </tr>
+      <tr>
+        <td style="text-align: center; font-weight: bold;">TC-BVA-03</td>
+        <td style="text-align: center;">a = Max-</td>
+        <td style="text-align: center; font-weight: bold;">499.999</td>
+        <td style="text-align: center;">200.000</td>
+        <td style="text-align: center;">100</td>
+        <td>Produk normal berhasil tersimpan</td>
+      </tr>
+      <tr>
+        <td style="text-align: center; font-weight: bold;">TC-BVA-04</td>
+        <td style="text-align: center;">a = Max</td>
+        <td style="text-align: center; font-weight: bold;">500.000</td>
+        <td style="text-align: center;">200.000</td>
+        <td style="text-align: center;">100</td>
+        <td>Produk normal berhasil tersimpan</td>
+      </tr>
+      <tr>
+        <td style="text-align: center; font-weight: bold;">TC-BVA-05</td>
+        <td style="text-align: center;">b = Min</td>
+        <td style="text-align: center;">250.000</td>
+        <td style="text-align: center; font-weight: bold;">1.000</td>
+        <td style="text-align: center;">100</td>
+        <td>Produk normal berhasil tersimpan</td>
+      </tr>
+      <tr>
+        <td style="text-align: center; font-weight: bold;">TC-BVA-06</td>
+        <td style="text-align: center;">b = Min+</td>
+        <td style="text-align: center;">250.000</td>
+        <td style="text-align: center; font-weight: bold;">1.001</td>
+        <td style="text-align: center;">100</td>
+        <td>Produk normal berhasil tersimpan</td>
+      </tr>
+      <tr>
+        <td style="text-align: center; font-weight: bold;">TC-BVA-07</td>
+        <td style="text-align: center;">b = Max-</td>
+        <td style="text-align: center;">250.000</td>
+        <td style="text-align: center; font-weight: bold;">499.999</td>
+        <td style="text-align: center;">100</td>
+        <td>Warning: Harga grosir melebihi harga eceran</td>
+      </tr>
+      <tr>
+        <td style="text-align: center; font-weight: bold;">TC-BVA-08</td>
+        <td style="text-align: center;">b = Max</td>
+        <td style="text-align: center;">250.000</td>
+        <td style="text-align: center; font-weight: bold;">500.000</td>
+        <td style="text-align: center;">100</td>
+        <td>Warning: Harga grosir melebihi harga eceran</td>
+      </tr>
+      <tr>
+        <td style="text-align: center; font-weight: bold;">TC-BVA-09</td>
+        <td style="text-align: center;">c = Min</td>
+        <td style="text-align: center;">250.000</td>
+        <td style="text-align: center;">200.000</td>
+        <td style="text-align: center; font-weight: bold;">0</td>
+        <td>Produk tersimpan dengan label "Stok Habis"</td>
+      </tr>
+      <tr>
+        <td style="text-align: center; font-weight: bold;">TC-BVA-10</td>
+        <td style="text-align: center;">c = Min+</td>
+        <td style="text-align: center;">250.000</td>
+        <td style="text-align: center;">200.000</td>
+        <td style="text-align: center; font-weight: bold;">1</td>
+        <td>Produk normal tersimpan (Peringatan Stok Menipis)</td>
+      </tr>
+      <tr>
+        <td style="text-align: center; font-weight: bold;">TC-BVA-11</td>
+        <td style="text-align: center;">c = Max-</td>
+        <td style="text-align: center;">250.000</td>
+        <td style="text-align: center;">200.000</td>
+        <td style="text-align: center; font-weight: bold;">999</td>
+        <td>Produk normal berhasil tersimpan</td>
+      </tr>
+      <tr>
+        <td style="text-align: center; font-weight: bold;">TC-BVA-12</td>
+        <td style="text-align: center;">c = Max</td>
+        <td style="text-align: center;">250.000</td>
+        <td style="text-align: center;">200.000</td>
+        <td style="text-align: center; font-weight: bold;">1.000</td>
+        <td>Produk normal berhasil tersimpan (Kapasitas Penuh)</td>
+      </tr>
+      <tr style="background-color: #f1f5f9;">
+        <td style="text-align: center; font-weight: bold;">TC-BVA-13</td>
+        <td style="text-align: center; font-weight: bold;">Nominal Terpusat</td>
+        <td style="text-align: center; font-weight: bold;">250.000</td>
+        <td style="text-align: center; font-weight: bold;">200.000</td>
+        <td style="text-align: center; font-weight: bold;">100</td>
+        <td>Produk normal berhasil tersimpan</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <br>
+
+  <h3>C. DERIVASI EQUIVALENCE PARTITIONING WEAK ROBUST (Sheet: 03_EP)</h3>
+
+  <h4>1. Pembagian Partisi Domain (The Four Partitions)</h4>
+  <table border="1" cellpadding="6" cellspacing="0" style="border-collapse:collapse; width:100%;">
+    <thead>
+      <tr style="background-color: #e2e8f0;">
+        <th style="width: 12%; text-align: center;">Partisi</th>
+        <th style="width: 18%;">Tipe Partisi</th>
+        <th style="width: 25%;">Aturan / Batasan Nilai</th>
+        <th style="width: 18%; text-align: center;">Nilai Representatif</th>
+        <th style="width: 27%;">Rationale (Alasan Pemilihan Nilai)</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td style="text-align: center; font-weight: bold;">P1</td>
+        <td>Valid Input (Normal)</td>
+        <td>1.000 &le; a, b &le; 500.000, 0 &le; c &le; 1.000, dan b &le; a</td>
+        <td style="text-align: center;">(250.000, 200.000, 100)</td>
+        <td>Seluruh nilai berada di rentang legal dan memenuhi aturan bisnis harga grosir &le; eceran.</td>
+      </tr>
+      <tr>
+        <td style="text-align: center; font-weight: bold;">P2</td>
+        <td>Valid Range, Violate Rule</td>
+        <td>1.000 &le; a, b &le; 500.000, 0 &le; c &le; 1.000, namun b &gt; a</td>
+        <td style="text-align: center;">(100.000, 150.000, 50)</td>
+        <td>Lolos verifikasi rentang angka, namun melanggar aturan logika bisnis toko.</td>
+      </tr>
+      <tr>
+        <td style="text-align: center; font-weight: bold;">P3</td>
+        <td>Invalid Input (Below Min)</td>
+        <td>Setidaknya salah satu nilai a, b, atau c &lt; Min</td>
+        <td style="text-align: center;">(-1.000, 200.000, 100)</td>
+        <td>Melanggar batas minimal angka non-negatif (&lt; 0) sebelum aturan bisnis dievaluasi.</td>
+      </tr>
+      <tr>
+        <td style="text-align: center; font-weight: bold;">P4</td>
+        <td>Invalid Input (Above Max)</td>
+        <td>Setidaknya salah satu nilai a, b, atau c &gt; Max</td>
+        <td style="text-align: center;">(600.000, 200.000, 100)</td>
+        <td>Melanggar batas maksimal kapasitas nilai yang diizinkan sistem katalog.</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h4>2. Tabel Kasus Uji Equivalence Partitioning Weak Robust (8 Kasus Uji)</h4>
+  <p>Menerapkan prinsip <i>Single-Fault Assumption</i>: Setiap kasus uji invalid hanya menguji 1 nilai partisi invalid pada 1 variabel, sedangkan variabel lainnya tetap bernilai valid/nominal:</p>
+  <table border="1" cellpadding="6" cellspacing="0" style="border-collapse:collapse; width:100%;">
+    <thead>
+      <tr style="background-color: #e2e8f0;">
+        <th style="width: 12%; text-align: center;">Test Case ID</th>
+        <th style="width: 20%;">Klasifikasi Partisi</th>
+        <th style="width: 15%; text-align: center;">Kondisi Variabel</th>
+        <th style="width: 23%; text-align: center;">Nilai Uji (a, b, c)</th>
+        <th style="width: 30%;">Expected Result (Oracle Sistem)</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td style="text-align: center; font-weight: bold;">TC-EP-01</td>
+        <td>Valid Input / Normal (P1)</td>
+        <td style="text-align: center;">Semua valid & b &le; a</td>
+        <td style="text-align: center;">(250.000, 200.000, 100)</td>
+        <td>Data produk berhasil disimpan ke dalam katalog.</td>
+      </tr>
+      <tr>
+        <td style="text-align: center; font-weight: bold;">TC-EP-02</td>
+        <td>Valid Range, Violate Rule (P2)</td>
+        <td style="text-align: center;">b &gt; a</td>
+        <td style="text-align: center;">(100.000, 150.000, 50)</td>
+        <td>Peringatan: &ldquo;Harga grosir tidak boleh melebihi harga eceran.&rdquo;</td>
+      </tr>
+      <tr>
+        <td style="text-align: center; font-weight: bold;">TC-EP-03</td>
+        <td>Invalid: Below Min (P3)</td>
+        <td style="text-align: center;">a &lt; 1.000</td>
+        <td style="text-align: center; font-weight: bold; color: red;">(-1, 200.000, 100)</td>
+        <td>Penolakan: &ldquo;Harga eceran tidak boleh bernilai negatif.&rdquo;</td>
+      </tr>
+      <tr>
+        <td style="text-align: center; font-weight: bold;">TC-EP-04</td>
+        <td>Invalid: Below Min (P3)</td>
+        <td style="text-align: center;">b &lt; 1.000</td>
+        <td style="text-align: center; font-weight: bold; color: red;">(250.000, -500, 100)</td>
+        <td>Penolakan: &ldquo;Harga grosir tidak boleh bernilai negatif.&rdquo;</td>
+      </tr>
+      <tr>
+        <td style="text-align: center; font-weight: bold;">TC-EP-05</td>
+        <td>Invalid: Below Min (P3)</td>
+        <td style="text-align: center;">c &lt; 0</td>
+        <td style="text-align: center; font-weight: bold; color: red;">(250.000, 200.000, -5)</td>
+        <td>Penolakan: &ldquo;Jumlah stok tidak boleh bernilai negatif.&rdquo;</td>
+      </tr>
+      <tr>
+        <td style="text-align: center; font-weight: bold;">TC-EP-06</td>
+        <td>Invalid: Above Max (P4)</td>
+        <td style="text-align: center;">a &gt; 500.000</td>
+        <td style="text-align: center; font-weight: bold; color: red;">(600.000, 200.000, 100)</td>
+        <td>Penolakan: &ldquo;Harga eceran melebihi batas maksimal Rp 500.000.&rdquo;</td>
+      </tr>
+      <tr>
+        <td style="text-align: center; font-weight: bold;">TC-EP-07</td>
+        <td>Invalid: Above Max (P4)</td>
+        <td style="text-align: center;">b &gt; 500.000</td>
+        <td style="text-align: center; font-weight: bold; color: red;">(250.000, 550.000, 100)</td>
+        <td>Penolakan: &ldquo;Harga grosir melebihi batas maksimal Rp 500.000.&rdquo;</td>
+      </tr>
+      <tr>
+        <td style="text-align: center; font-weight: bold;">TC-EP-08</td>
+        <td>Invalid: Above Max (P4)</td>
+        <td style="text-align: center;">c &gt; 1.000</td>
+        <td style="text-align: center; font-weight: bold; color: red;">(250.000, 200.000, 1.500)</td>
+        <td>Penolakan: &ldquo;Jumlah stok melebihi kapasitas gudang (maks 1.000 unit).&rdquo;</td>
+      </tr>
+    </tbody>
+  </table>
+
+</body>
+</html>
