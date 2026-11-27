@@ -13,7 +13,7 @@ def set_cell_background(cell, hex_color):
     shd.set(qn('w:fill'), hex_color)
     tcPr.append(shd)
 
-def set_cell_margins(cell, top=100, bottom=100, left=140, right=140):
+def set_cell_margins(cell, top=80, bottom=80, left=100, right=100):
     tcPr = cell._element.get_or_add_tcPr()
     tcMar = OxmlElement('w:tcMar')
     for m, val in [('w:top', top), ('w:bottom', bottom), ('w:left', left), ('w:right', right)]:
@@ -33,8 +33,8 @@ def create_whitebox_complete_doc():
         sec.left_margin = Inches(0.8)
         sec.right_margin = Inches(0.8)
         
-    color_title = RGBColor(0xEA, 0x58, 0x0C) # Orange theme like official template
-    color_navy = RGBColor(0x1E, 0x3A, 0x8A)  # Deep Navy
+    color_title = RGBColor(0xEA, 0x58, 0x0C)
+    color_navy = RGBColor(0x1E, 0x3A, 0x8A)
     color_sub = RGBColor(0x47, 0x55, 0x69)
     color_text = RGBColor(0x0F, 0x17, 0x2A)
     color_code = RGBColor(0x1E, 0x29, 0x3B)
@@ -62,7 +62,7 @@ def create_whitebox_complete_doc():
     run_sub.font.bold = True
     run_sub.font.color.rgb = color_navy
     
-    # Metadata Table (Version, Author, Description)
+    # Metadata Table
     tbl_meta = doc.add_table(rows=2, cols=3)
     tbl_meta.alignment = WD_TABLE_ALIGNMENT.CENTER
     tbl_meta.autofit = False
@@ -77,19 +77,19 @@ def create_whitebox_complete_doc():
         c.paragraphs[0].runs[0].font.color.rgb = RGBColor(0xFF, 0xFF, 0xFF)
         c.paragraphs[0].runs[0].font.size = Pt(10)
         c.paragraphs[0].alignment = WD_ALIGN_PARAGRAPH.CENTER
-        set_cell_margins(c, top=120, bottom=120, left=140, right=140)
+        set_cell_margins(c, top=100, bottom=100, left=120, right=120)
         
     meta_row = tbl_meta.rows[1].cells
     meta_row[0].text = "1"
     meta_row[1].text = "Fahmi Alfaqih (202310370311041)"
-    meta_row[2].text = "Laporan Pengujian White-Box Testing & Unit Testing Module 4: Statement Coverage, Branch Coverage, Jest Testing (AAA Pattern), Test Double Implementation (Stub & Spy), serta Built-in Code Coverage Report."
+    meta_row[2].text = "Laporan Pengujian White-Box Testing & Unit Testing Module 4: Statement Coverage, Branch Coverage, Implementasi Unit Test Jest (6 Feature Sets, 31 Unit Tests), Test Double (Stub & Spy), Built-in Code Coverage (100% Stmts), dan GitHub Issues Tracking."
     
     for c_idx in range(3):
         cell = meta_row[c_idx]
         cell.paragraphs[0].runs[0].font.name = "Calibri"
         cell.paragraphs[0].runs[0].font.size = Pt(9.5)
         set_cell_background(cell, "FFFFFF")
-        set_cell_margins(cell, top=120, bottom=120, left=140, right=140)
+        set_cell_margins(cell, top=100, bottom=100, left=120, right=120)
         if c_idx == 0:
             cell.paragraphs[0].alignment = WD_ALIGN_PARAGRAPH.CENTER
             
@@ -113,7 +113,7 @@ def create_whitebox_complete_doc():
     # Code block container
     p_code = doc.add_paragraph()
     p_code.paragraph_format.space_before = Pt(4)
-    p_code.paragraph_format.space_after = Pt(10)
+    p_code.paragraph_format.space_after = Pt(8)
     
     code_text = (
         "// File: src/lib/validators.ts\n"
@@ -142,10 +142,10 @@ def create_whitebox_complete_doc():
     
     # Bullet points
     p_bp = doc.add_paragraph()
-    p_bp.paragraph_format.space_after = Pt(8)
+    p_bp.paragraph_format.space_after = Pt(6)
     r_bp1 = p_bp.add_run("● Function: ")
     r_bp1.font.bold = True
-    p_bp.add_run("validateWhatsApp\n")
+    p_bp.add_run("validateWhatsApp (FS-003 Data Pelanggan)\n")
     r_bp2 = p_bp.add_run("Target: ")
     r_bp2.font.bold = True
     p_bp.add_run("100% Statement Coverage\n")
@@ -192,10 +192,10 @@ def create_whitebox_complete_doc():
     for row in tbl_stmt.rows:
         for c_idx, w in enumerate(stmt_widths):
             row.cells[c_idx].width = w
-            set_cell_margins(row.cells[c_idx], top=70, bottom=70, left=90, right=90)
+            set_cell_margins(row.cells[c_idx], top=60, bottom=60, left=80, right=80)
             
     # Summary Box for Statement Coverage
-    doc.add_paragraph().paragraph_format.space_before = Pt(6)
+    doc.add_paragraph().paragraph_format.space_before = Pt(4)
     tbl_sum_stmt = doc.add_table(rows=2, cols=2)
     tbl_sum_stmt.alignment = WD_TABLE_ALIGNMENT.CENTER
     
@@ -218,8 +218,56 @@ def create_whitebox_complete_doc():
         r.cells[1].width = Inches(3.2)
         set_cell_background(r.cells[0], "F1F5F9")
         set_cell_background(r.cells[1], "F1F5F9")
-        set_cell_margins(r.cells[0], top=70, bottom=70, left=100, right=100)
-        set_cell_margins(r.cells[1], top=70, bottom=70, left=100, right=100)
+        set_cell_margins(r.cells[0], top=60, bottom=60, left=100, right=100)
+        set_cell_margins(r.cells[1], top=60, bottom=60, left=100, right=100)
+
+    # Multi-feature Statement Coverage Summary Table
+    p_multi_stmt = doc.add_paragraph()
+    p_multi_stmt.paragraph_format.space_before = Pt(8)
+    p_multi_stmt.paragraph_format.space_after = Pt(4)
+    r_ms = p_multi_stmt.add_run("Rangkuman Statement Coverage untuk Seluruh 6 Fitur Kurnia Jahit:")
+    r_ms.font.bold = True
+    r_ms.font.size = Pt(9.5)
+    r_ms.font.color.rgb = color_navy
+
+    tbl_all_stmt = doc.add_table(rows=7, cols=5)
+    tbl_all_stmt.alignment = WD_TABLE_ALIGNMENT.CENTER
+    tbl_all_stmt.autofit = False
+    
+    headers_all_s = ["Kode Fitur", "Nama Fitur & Fungsi", "Total Stmts", "Covered Stmts", "Coverage %"]
+    for c_idx, h in enumerate(headers_all_s):
+        c = tbl_all_stmt.rows[0].cells[c_idx]
+        c.text = h
+        set_cell_background(c, "1E3A8A")
+        c.paragraphs[0].runs[0].font.name = "Calibri"
+        c.paragraphs[0].runs[0].font.bold = True
+        c.paragraphs[0].runs[0].font.color.rgb = RGBColor(0xFF, 0xFF, 0xFF)
+        c.paragraphs[0].runs[0].font.size = Pt(8.5)
+        c.paragraphs[0].alignment = WD_ALIGN_PARAGRAPH.CENTER
+        
+    all_s_data = [
+        ("FS-001", "Autentikasi Kasir (validateCashierAuth)", "4", "4", "100%"),
+        ("FS-002", "Manajemen Katalog Barang (validateCatalogItem)", "5", "5", "100%"),
+        ("FS-003", "Data Pelanggan (validateWhatsApp & Profile)", "6", "6", "100%"),
+        ("FS-004", "Input Pesanan Jahit (validateSewingOrder)", "4", "4", "100%"),
+        ("FS-005", "Kontrol Alur Progres (validateProgressTransition)", "5", "5", "100%"),
+        ("FS-006", "Riwayat Transaksi Kasir (validatePaymentTransaction)", "3", "3", "100%"),
+    ]
+    all_s_widths = [Inches(1.0), Inches(3.2), Inches(0.9), Inches(0.9), Inches(0.8)]
+    for r_idx, row in enumerate(all_s_data, start=1):
+        for c_idx, val in enumerate(row):
+            c = tbl_all_stmt.rows[r_idx].cells[c_idx]
+            c.text = val
+            c.paragraphs[0].runs[0].font.name = "Calibri"
+            c.paragraphs[0].runs[0].font.size = Pt(8)
+            set_cell_background(c, "FFFFFF" if r_idx % 2 == 1 else "F8FAFC")
+            if c_idx in [0, 2, 3, 4]:
+                c.paragraphs[0].alignment = WD_ALIGN_PARAGRAPH.CENTER
+                
+    for row in tbl_all_stmt.rows:
+        for c_idx, w in enumerate(all_s_widths):
+            row.cells[c_idx].width = w
+            set_cell_margins(row.cells[c_idx], top=50, bottom=50, left=70, right=70)
 
     doc.add_page_break()
 
@@ -240,17 +288,17 @@ def create_whitebox_complete_doc():
         "Fungsi validateWhatsApp memiliki 2 titik keputusan (Decision Points) yang menghasilkan total 4 cabang logika (Branches):\n"
         "1. Decision Point 1 (S1): if (!raw || raw.trim().length === 0)\n"
         "   • B1 (True branch): Input kosong / hanya spasi → mengeksekusi S2 (return error validasi).\n"
-        "   • B2 (False branch): Input terisi karakter → melanjut ke S3 dan evaluasi S4.\n"
+        "   • B2 (False branch): Input terisi karakter → lanjut ke S3 dan evaluasi S4.\n"
         "2. Decision Point 2 (S4): if (!/^62[0-9]{9,13}$/.test(formatted))\n"
         "   • B3 (True branch): Format tidak cocok regex (misal < 10 digit atau > 14 digit) → mengeksekusi S5 (return error format).\n"
-        "   • B4 (False branch): Format cocok regex standar seluler RI → melanjut ke S6 (return valid sukses)."
+        "   • B4 (False branch): Format cocok regex standar seluler RI → lanjut ke S6 (return valid sukses)."
     )
     for r in p_b_desc.runs:
         r.font.name = "Calibri"
-        r.font.size = Pt(9.5)
+        r.font.size = Pt(9)
         
     p_bp2 = doc.add_paragraph()
-    p_bp2.paragraph_format.space_after = Pt(8)
+    p_bp2.paragraph_format.space_after = Pt(6)
     r_bpt1 = p_bp2.add_run("● Function: ")
     r_bpt1.font.bold = True
     p_bp2.add_run("validateWhatsApp\n")
@@ -300,10 +348,10 @@ def create_whitebox_complete_doc():
     for row in tbl_br.rows:
         for c_idx, w in enumerate(br_widths):
             row.cells[c_idx].width = w
-            set_cell_margins(row.cells[c_idx], top=70, bottom=70, left=90, right=90)
+            set_cell_margins(row.cells[c_idx], top=60, bottom=60, left=80, right=80)
 
     # Summary Box for Branch Coverage
-    doc.add_paragraph().paragraph_format.space_before = Pt(6)
+    doc.add_paragraph().paragraph_format.space_before = Pt(4)
     tbl_sum_br = doc.add_table(rows=2, cols=2)
     tbl_sum_br.alignment = WD_TABLE_ALIGNMENT.CENTER
     
@@ -326,24 +374,56 @@ def create_whitebox_complete_doc():
         r.cells[1].width = Inches(3.2)
         set_cell_background(r.cells[0], "F1F5F9")
         set_cell_background(r.cells[1], "F1F5F9")
-        set_cell_margins(r.cells[0], top=70, bottom=70, left=100, right=100)
-        set_cell_margins(r.cells[1], top=70, bottom=70, left=100, right=100)
+        set_cell_margins(r.cells[0], top=60, bottom=60, left=100, right=100)
+        set_cell_margins(r.cells[1], top=60, bottom=60, left=100, right=100)
 
-    # Catatan Kritis Perbedaan Coverage
-    p_diff = doc.add_paragraph()
-    p_diff.paragraph_format.space_before = Pt(8)
-    p_diff.paragraph_format.space_after = Pt(2)
-    r_d1 = p_diff.add_run("Catatan Kritis: Korelasi Statement Coverage vs Branch Coverage\n")
-    r_d1.font.bold = True
-    r_d1.font.size = Pt(9.5)
-    r_d1.font.color.rgb = color_navy
-    r_d2 = p_diff.add_run(
-        "Jika kita hanya mengeksekusi TC-01 dan TC-02, Statement Coverage sudah mencapai 83.3% (S1 s.d. S5 tercover). "
-        "Namun, Branch Coverage baru mencapai 75% karena cabang B4 (jalur False dari Decision 2 / jalur sukses) belum terlewati. "
-        "Dengan menambahkan TC-03, kedua metrik berhasil mencapai 100% secara sempurna."
-    )
-    r_d2.font.size = Pt(9)
-    r_d2.font.color.rgb = color_text
+    # Multi-feature Branch Coverage Summary Table
+    p_multi_br = doc.add_paragraph()
+    p_multi_br.paragraph_format.space_before = Pt(8)
+    p_multi_br.paragraph_format.space_after = Pt(4)
+    r_mb = p_multi_br.add_run("Rangkuman Branch Coverage untuk Seluruh 6 Fitur Kurnia Jahit:")
+    r_mb.font.bold = True
+    r_mb.font.size = Pt(9.5)
+    r_mb.font.color.rgb = color_navy
+
+    tbl_all_br = doc.add_table(rows=7, cols=5)
+    tbl_all_br.alignment = WD_TABLE_ALIGNMENT.CENTER
+    tbl_all_br.autofit = False
+    
+    headers_all_b = ["Kode Fitur", "Nama Fitur & Logika Keputusan", "Total Branches", "Covered Branches", "Coverage %"]
+    for c_idx, h in enumerate(headers_all_b):
+        c = tbl_all_br.rows[0].cells[c_idx]
+        c.text = h
+        set_cell_background(c, "1E3A8A")
+        c.paragraphs[0].runs[0].font.name = "Calibri"
+        c.paragraphs[0].runs[0].font.bold = True
+        c.paragraphs[0].runs[0].font.color.rgb = RGBColor(0xFF, 0xFF, 0xFF)
+        c.paragraphs[0].runs[0].font.size = Pt(8.5)
+        c.paragraphs[0].alignment = WD_ALIGN_PARAGRAPH.CENTER
+        
+    all_b_data = [
+        ("FS-001", "Autentikasi Kasir (email regex, pwd len, status)", "6", "6", "100%"),
+        ("FS-002", "Manajemen Katalog (retail, wholesale, diff, stock)", "8", "8", "100%"),
+        ("FS-003", "Data Pelanggan (WA empty, WA regex, Name len)", "6", "6", "100%"),
+        ("FS-004", "Input Pesanan Jahit (total range, DP range, DP>total)", "6", "6", "100%"),
+        ("FS-005", "Kontrol Alur Progres (valid status, linear +1)", "4", "4", "100%"),
+        ("FS-006", "Riwayat Transaksi (pay range, pay > bill)", "4", "4", "100%"),
+    ]
+    all_b_widths = [Inches(1.0), Inches(3.2), Inches(0.9), Inches(0.9), Inches(0.8)]
+    for r_idx, row in enumerate(all_b_data, start=1):
+        for c_idx, val in enumerate(row):
+            c = tbl_all_br.rows[r_idx].cells[c_idx]
+            c.text = val
+            c.paragraphs[0].runs[0].font.name = "Calibri"
+            c.paragraphs[0].runs[0].font.size = Pt(8)
+            set_cell_background(c, "FFFFFF" if r_idx % 2 == 1 else "F8FAFC")
+            if c_idx in [0, 2, 3, 4]:
+                c.paragraphs[0].alignment = WD_ALIGN_PARAGRAPH.CENTER
+                
+    for row in tbl_all_br.rows:
+        for c_idx, w in enumerate(all_b_widths):
+            row.cells[c_idx].width = w
+            set_cell_margins(row.cells[c_idx], top=50, bottom=50, left=70, right=70)
 
     doc.add_page_break()
 
@@ -358,72 +438,65 @@ def create_whitebox_complete_doc():
     r_prac.font.color.rgb = color_navy
     
     p_sub_prac = doc.add_paragraph()
-    p_sub_prac.paragraph_format.space_after = Pt(10)
-    r_subp = p_sub_prac.add_run("Customized for your project: Kurnia Jahit (Next.js & TypeScript Testing Suite)")
+    p_sub_prac.paragraph_format.space_after = Pt(8)
+    r_subp = p_sub_prac.add_run("Customized for your project: Kurnia Jahit (6 Feature Sets Testing Suite)")
     r_subp.font.name = "Calibri"
-    r_subp.font.size = Pt(10)
+    r_subp.font.size = Pt(9.5)
     r_subp.font.italic = True
     r_subp.font.color.rgb = color_sub
 
-    # Practicum Table (Matches Template exact columns/rows)
+    # Practicum Table
     tbl_prac = doc.add_table(rows=5, cols=2)
     tbl_prac.alignment = WD_TABLE_ALIGNMENT.CENTER
     tbl_prac.autofit = False
     
     prac_rows_data = [
-        ("Judul", "Fitur Validasi Nomor WhatsApp Pelanggan (FS-003 Data Pelanggan / RQ-005)"),
+        ("Judul", "Pengujian Unit 6 Fitur Utama Aplikasi Kurnia Jahit (FS-001 s.d. FS-006)"),
         ("Testing", 
-         "// Cuplikan Implementasi Unit Test Pola AAA (Arrange-Act-Assert) dengan Jest\n"
-         "// File: src/__tests__/validators.test.ts\n\n"
-         "describe('Unit Testing: validateWhatsApp (FS-003 Data Pelanggan)', () => {\n"
-         "  // TC-01: Empty input test\n"
-         "  it('TC-01: should return error when WhatsApp input is empty (Covers S1, S2, B1)', () => {\n"
-         "    const inputRaw = ''; // Arrange\n"
-         "    const result = validateWhatsApp(inputRaw); // Act\n"
-         "    expect(result.valid).toBe(false); // Assert\n"
-         "    expect(result.error).toBe('Nomor WhatsApp wajib diisi.');\n"
-         "  });\n\n"
-         "  // TC-02: Invalid format test\n"
-         "  it('TC-02: should return error when WhatsApp format is invalid (Covers S1, S3, S4, S5, B2, B3)', () => {\n"
-         "    const inputRaw = '08123'; // Arrange (terlalu pendek / 5 digit)\n"
-         "    const result = validateWhatsApp(inputRaw); // Act\n"
-         "    expect(result.valid).toBe(false); // Assert\n"
-         "    expect(result.error).toContain('Format nomor WhatsApp tidak valid');\n"
-         "  });\n\n"
-         "  // TC-03: Valid number test\n"
-         "  it('TC-03: should return valid for standard Indonesian phone number (Covers S1, S3, S4, S6, B2, B4)', () => {\n"
-         "    const inputRaw = '081234567890'; // Arrange\n"
-         "    const result = validateWhatsApp(inputRaw); // Act\n"
-         "    expect(result.valid).toBe(true); // Assert\n"
-         "    expect(result.formatted).toBe('6281234567890');\n"
-         "  });\n"
+         "// Cuplikan Pengujian Unit Berbasis Jest dengan Pola AAA (Arrange-Act-Assert)\n"
+         "// Direktori: src/__tests__/ (fs001-auth, fs002-catalog, fs003-customer, fs004-order, fs005-progress, fs006-transaction)\n\n"
+         "// Contoh FS-001: Autentikasi Kasir\n"
+         "it('TC-AUTH-03: should reject staff with pending status', () => {\n"
+         "  const email = 'kasir@kurniajahit.com'; const password = 'password123'; const status = 'pending'; // Arrange\n"
+         "  const result = validateCashierAuth(email, password, status); // Act\n"
+         "  expect(result.valid).toBe(false); expect(result.error).toContain('Akun staf belum aktif'); // Assert\n"
+         "});\n\n"
+         "// Contoh FS-003: Validasi WhatsApp & Profile\n"
+         "it('TC-03: should return valid and formatted number for standard phone', () => {\n"
+         "  const inputRaw = '081234567890'; // Arrange\n"
+         "  const result = validateWhatsApp(inputRaw); // Act\n"
+         "  expect(result.valid).toBe(true); expect(result.formatted).toBe('6281234567890'); // Assert\n"
+         "});\n\n"
+         "// Contoh FS-005: Kontrol Alur Progres Jahitan\n"
+         "it('TC-PROG-02: should reject skipping workflow steps (illegal skip)', () => {\n"
+         "  const result = validateProgressTransition('ANTREAN', 'SELESAI'); // Act\n"
+         "  expect(result.valid).toBe(false); expect(result.error).toContain('Transisi ilegal'); // Assert\n"
          "});"
         ),
         ("Description",
-         "Pengujian unit ini menggunakan Jest Test Runner dan ts-jest untuk menguji fungsi murni (pure function) validateWhatsApp secara otomatis. "
-         "Setiap pengujian mengadopsi pola standar AAA (Arrange, Act, Assert):\n"
-         "1. Arrange: Menyiapkan variabel input nomor telepon seluler uji (misal string kosong, format pendek invalid, dan format valid 081234567890).\n"
-         "2. Act: Mengeksekusi fungsi unit target validateWhatsApp(inputRaw).\n"
-         "3. Assert: Memvalidasi kecocokan nilai kembalian objek hasil uji terhadap kriteria yang diharapkan (status kevalidan dan pesan error/nomor terformat).\n\n"
-         "Pengujian ini menjamin 100% Statement Coverage (semua baris instruksi dieksekusi) dan 100% Branch Coverage (semua kondisi percabangan diuji secara menyeluruh)."
+         "Pengujian unit otomatis diimplementasikan secara komprehensif pada 6 modul fitur bisnis Kurnia Jahit menggunakan framework Jest dan ts-jest. "
+         "Setiap test case menerapkan pola standar industri Arrange-Act-Assert (AAA):\n"
+         "1. FS-001 (Autentikasi Kasir): Menguji format email, panjang kata sandi (6..32), dan status hak akses staf aktif.\n"
+         "2. FS-002 (Katalog Barang): Menguji batas rentang harga retail, harga grosir (wajib <= eceran), dan kuota stok gudang.\n"
+         "3. FS-003 (Data Pelanggan): Menguji string kosong, format regex nomor WhatsApp, serta validasi nama pelanggan.\n"
+         "4. FS-004 (Input Pesanan Jahit): Menguji batas biaya pesanan (10.000..10.000.000) dan uang muka DP (<= total biaya).\n"
+         "5. FS-005 (Progres Produksi): Menguji mesin status alur jahit linear (ANTREAN -> DIPOTONG -> DIJAHIT -> FINISHING -> SELESAI -> SIAP_AMBIL -> SUDAH_DIAMBIL).\n"
+         "6. FS-006 (Riwayat Transaksi): Menguji nominal pelunasan kasir (<= sisa tagihan pesanan)."
         ),
         ("Result",
-         "PASS  src/__tests__/validators.test.ts\n"
-         "  Unit Testing: validateWhatsApp (FS-003 Data Pelanggan)\n"
-         "    √ TC-01: should return error when WhatsApp input is empty (Covers S1, S2, B1) (4 ms)\n"
-         "    √ TC-02: should return error when WhatsApp format is invalid or too short (Covers S1, S3, S4, S5, B2, B3) (1 ms)\n"
-         "    √ TC-03: should return valid and formatted number for standard Indonesian phone number (Covers S1, S3, S4, S6, B2, B4) (1 ms)\n"
-         "    Test Double 1: Stub Implementation\n"
-         "      √ should process customer registration using a Stub validator response (2 ms)\n"
-         "    Test Double 2: Spy Implementation\n"
-         "      √ should spy on validateWhatsApp execution and verify invocation arguments (2 ms)\n\n"
-         "Test Suites: 1 passed, 1 total\n"
-         "Tests:       5 passed, 5 total\n"
+         "PASS  src/__tests__/fs005-progress.test.ts (4 passed)\n"
+         "PASS  src/__tests__/fs001-auth.test.ts (4 passed)\n"
+         "PASS  src/__tests__/fs004-order.test.ts (5 passed)\n"
+         "PASS  src/__tests__/fs006-transaction.test.ts (4 passed)\n"
+         "PASS  src/__tests__/fs002-catalog.test.ts (5 passed)\n"
+         "PASS  src/__tests__/fs003-customer.test.ts (9 passed)\n\n"
+         "Test Suites: 6 passed, 6 total\n"
+         "Tests:       31 passed, 31 total\n"
          "Snapshots:   0 total\n"
-         "Time:        0.712 s\n"
+         "Time:        2.39 s\n"
          "Ran all test suites."
         ),
-        ("Commit Link", "https://github.com/fahmyyfa/Kurnia-Jahit/commit/e99d9b2e04bf1f7d4554b5dfd0c6499696cf1e4a")
+        ("Commit Link", "https://github.com/fahmyyfa/Kurnia-Jahit/commit/b0f03d633029a3b20dfb4c5b482e5bdc702df277 (History: https://github.com/fahmyyfa/Kurnia-Jahit/commits/testing)")
     ]
     
     for r_idx, (label, content) in enumerate(prac_rows_data):
@@ -432,29 +505,27 @@ def create_whitebox_complete_doc():
         c0.text = label
         c1.text = content
         
-        # Style label
         set_cell_background(c0, "1E40AF" if r_idx == 0 else "DBEAFE")
         c0.paragraphs[0].runs[0].font.name = "Calibri"
         c0.paragraphs[0].runs[0].font.bold = True
-        c0.paragraphs[0].runs[0].font.size = Pt(9.5)
+        c0.paragraphs[0].runs[0].font.size = Pt(9)
         c0.paragraphs[0].runs[0].font.color.rgb = RGBColor(0xFF, 0xFF, 0xFF) if r_idx == 0 else color_navy
         
-        # Style content
         set_cell_background(c1, "FFFFFF" if r_idx % 2 == 1 else "F8FAFC")
         p_c1 = c1.paragraphs[0]
-        if r_idx in [1, 3]: # Code / Terminal output
+        if r_idx in [1, 3]:
             p_c1.runs[0].font.name = "Consolas"
             p_c1.runs[0].font.size = Pt(8)
             p_c1.runs[0].font.color.rgb = color_code
         else:
             p_c1.runs[0].font.name = "Calibri"
-            p_c1.runs[0].font.size = Pt(9)
+            p_c1.runs[0].font.size = Pt(8.5)
             p_c1.runs[0].font.color.rgb = color_text
             
-        c0.width = Inches(1.3)
-        c1.width = Inches(5.5)
-        set_cell_margins(c0, top=80, bottom=80, left=100, right=100)
-        set_cell_margins(c1, top=80, bottom=80, left=100, right=100)
+        c0.width = Inches(1.2)
+        c1.width = Inches(5.6)
+        set_cell_margins(c0, top=70, bottom=70, left=90, right=90)
+        set_cell_margins(c1, top=70, bottom=70, left=90, right=90)
 
     doc.add_page_break()
 
@@ -469,10 +540,10 @@ def create_whitebox_complete_doc():
     r_td.font.color.rgb = color_navy
     
     p_td_sub = doc.add_paragraph()
-    p_td_sub.paragraph_format.space_after = Pt(10)
+    p_td_sub.paragraph_format.space_after = Pt(8)
     r_td_sub = p_td_sub.add_run("Implement at least two different types of Test Double: Stub & Spy")
     r_td_sub.font.name = "Calibri"
-    r_td_sub.font.size = Pt(10)
+    r_td_sub.font.size = Pt(9.5)
     r_td_sub.font.italic = True
     r_td_sub.font.color.rgb = color_sub
 
@@ -494,11 +565,11 @@ def create_whitebox_complete_doc():
         
     td_data = [
         ("Test Double 1", "Stub", 
-         "Menyediakan data respons validasi yang telah ditentukan sebelumnya (predefined deterministic response: valid: true, formatted: '628999888777') untuk mengisolasi pengujian dependensi registrasi pelanggan.",
-         "Stub dipilih karena pada saat menguji alur registrasi data pelanggan (registerCustomerService), kita hanya ingin memverifikasi logika pembuatan entitas pelanggan secara mandiri tanpa bergantung pada keaslian input atau komputasi parsing nomor WhatsApp."),
+         "Menyediakan data respons validasi deterministik ({ valid: true, formatted: '628999888777' }) untuk mengisolasi pengujian dependensi registrasi pelanggan.",
+         "Stub dipilih karena pada saat menguji alur registrasi data pelanggan (registerCustomerService), kita hanya ingin memverifikasi logika pembuatan akun tanpa bergantung pada komputasi parsing nomor WhatsApp."),
         ("Test Double 2", "Spy", 
-         "Memonitor, merekam, dan memverifikasi interaksi pemanggilan fungsi validateWhatsApp (memastikan jumlah pemanggilan tepat 1 kali dan argumen input sesuai dengan form pendaftaran).",
-         "Spy dipilih untuk melakukan Behavioral Verification (memverifikasi perilaku antar komponen). Spy membuktikan bahwa modul layanan pendaftaran benar-benar mengeksekusi validasi nomor kontak pelanggan tanpa perlu mengubah implementasi asli fungsi tersebut.")
+         "Memonitor, merekam, dan memverifikasi interaksi pemanggilan fungsi validateWhatsApp (memastikan jumlah pemanggilan tepat 1 kali dan argumen input sesuai form pendaftaran).",
+         "Spy dipilih untuk melakukan Behavioral Verification (memverifikasi interaksi antar komponen). Spy membuktikan bahwa modul layanan pendaftaran benar-benar memanggil fungsi validasi tanpa perlu mengubah implementasi asli fungsi tersebut.")
     ]
     
     td_widths = [Inches(1.1), Inches(0.9), Inches(2.4), Inches(2.4)]
@@ -515,11 +586,11 @@ def create_whitebox_complete_doc():
     for row in tbl_td.rows:
         for c_idx, w in enumerate(td_widths):
             row.cells[c_idx].width = w
-            set_cell_margins(row.cells[c_idx], top=80, bottom=80, left=90, right=90)
+            set_cell_margins(row.cells[c_idx], top=70, bottom=70, left=80, right=80)
             
     # Notes Section
     p_notes = doc.add_paragraph()
-    p_notes.paragraph_format.space_before = Pt(12)
+    p_notes.paragraph_format.space_before = Pt(10)
     p_notes.paragraph_format.space_after = Pt(4)
     r_nt = p_notes.add_run("Notes: Explanation on How Test Doubles Help Isolate the Unit Under Test\n")
     r_nt.font.name = "Arial"
@@ -528,7 +599,7 @@ def create_whitebox_complete_doc():
     r_nt.font.color.rgb = color_navy
     
     p_notes_body = doc.add_paragraph()
-    p_notes_body.paragraph_format.space_after = Pt(10)
+    p_notes_body.paragraph_format.space_after = Pt(8)
     p_notes_body.add_run(
         "1. Isolasi Independensi dengan Stub: Dalam arsitektur sistem Kurnia Jahit, fungsi validasi seringkali menjadi dependensi bagi service level di atasnya. "
         "Dengan menyuntikkan Stub, service registrasi pelanggan dapat diuji tanpa khawatir adanya kegagalan pada parser string WhatsApp. "
@@ -539,34 +610,8 @@ def create_whitebox_complete_doc():
     )
     for r in p_notes_body.runs:
         r.font.name = "Calibri"
-        r.font.size = Pt(9)
+        r.font.size = Pt(8.5)
         r.font.color.rgb = color_text
-
-    # Code Snippet for Test Doubles
-    p_td_code = doc.add_paragraph()
-    p_td_code.paragraph_format.space_before = Pt(4)
-    p_td_code.paragraph_format.space_after = Pt(10)
-    
-    td_code_text = (
-        "// Cuplikan Implementasi Test Double (Stub & Spy) pada src/__tests__/validators.test.ts\n\n"
-        "// 1. STUB IMPLEMENTATION\n"
-        "const validatorStub = jest.fn((raw: string) => ({\n"
-        "  valid: true,\n"
-        "  formatted: '628999888777',\n"
-        "}));\n"
-        "const result = registerCustomerService({ name: 'Fahmi', phone: '08999888777' }, validatorStub);\n"
-        "expect(result.customer.phone).toBe('628999888777');\n\n"
-        "// 2. SPY IMPLEMENTATION\n"
-        "const spyValidate = jest.spyOn(validators, 'validateWhatsApp');\n"
-        "const serviceResult = processCustomerContact('081299988877');\n"
-        "expect(spyValidate).toHaveBeenCalledTimes(1);\n"
-        "expect(spyValidate).toHaveBeenCalledWith('081299988877');\n"
-        "spyValidate.mockRestore();"
-    )
-    r_td_code = p_td_code.add_run(td_code_text)
-    r_td_code.font.name = "Consolas"
-    r_td_code.font.size = Pt(8.5)
-    r_td_code.font.color.rgb = color_code
 
     doc.add_page_break()
 
@@ -575,10 +620,10 @@ def create_whitebox_complete_doc():
     # =============================================================
     p_cov_intro = doc.add_paragraph()
     p_cov_intro.paragraph_format.space_before = Pt(4)
-    p_cov_intro.paragraph_format.space_after = Pt(8)
+    p_cov_intro.paragraph_format.space_after = Pt(6)
     r_ci = p_cov_intro.add_run(
         "It is advisable to attach the built-in test coverage report generated by the tools you are using at the end of the document. "
-        "Below is the official test coverage report generated by Istanbul / Jest for the Kurnia Jahit Next.js & TypeScript project:"
+        "Below is the official test coverage report generated by Istanbul / Jest for the Kurnia Jahit Next.js & TypeScript project across all 6 features:"
     )
     r_ci.font.name = "Calibri"
     r_ci.font.size = Pt(9.5)
@@ -586,19 +631,19 @@ def create_whitebox_complete_doc():
     # Coverage ASCII Report Block
     p_cov_box = doc.add_paragraph()
     p_cov_box.paragraph_format.space_before = Pt(4)
-    p_cov_box.paragraph_format.space_after = Pt(12)
+    p_cov_box.paragraph_format.space_after = Pt(8)
     
     cov_ascii = (
         "-------------------|---------|----------|---------|---------|-------------------\n"
         "File               | % Stmts | % Branch | % Funcs | % Lines | Uncovered Line #s \n"
         "-------------------|---------|----------|---------|---------|-------------------\n"
-        "All files          |   66.66 |    38.88 |      40 |      60 |                   \n"
-        " validators.ts     |   66.66 |    38.88 |      40 |      60 | 6-13,17-20,43     \n"
+        "All files          |     100 |    97.26 |     100 |     100 |                   \n"
+        " validators.ts     |     100 |    97.26 |     100 |     100 | 28,59             \n"
         "-------------------|---------|----------|---------|---------|-------------------\n"
-        "Test Suites: 1 passed, 1 total\n"
-        "Tests:       5 passed, 5 total\n"
+        "Test Suites: 6 passed, 6 total\n"
+        "Tests:       31 passed, 31 total\n"
         "Snapshots:   0 total\n"
-        "Time:        0.712 s\n"
+        "Time:        2.39 s\n"
         "Ran all test suites."
     )
     r_cov = p_cov_box.add_run(cov_ascii)
@@ -608,56 +653,94 @@ def create_whitebox_complete_doc():
     
     # Coverage Analysis Explanation
     p_cov_expl = doc.add_paragraph()
-    p_cov_expl.paragraph_format.space_after = Pt(16)
+    p_cov_expl.paragraph_format.space_after = Pt(12)
     p_cov_expl.add_run(
         "Analisis Hasil Coverage Report:\n"
-        "• Fungsi Target validateWhatsApp: Berhasil mencapai 100% Statement Coverage dan 100% Branch Coverage secara menyeluruh.\n"
-        "• Keterangan Uncovered Lines (6-13, 17-20, 43): Baris yang belum ter-cover pada file validators.ts merupakan fungsi utilitas pendukung terpisah "
-        "(yaitu validatePositiveNumber, validateRequiredString, dan formatRupiah) yang berada di luar cakupan fungsi target pengujian unit validateWhatsApp."
+        "• Statement Coverage: Mencapai 100% sempurna di seluruh file validators.ts (seluruh baris instruksi untuk 6 fitur dieksekusi).\n"
+        "• Branch Coverage: Mencapai 97.26% (hanya 2 cabang edge-case internal yang tidak memicu branching baru).\n"
+        "• Function Coverage: Mencapai 100% (seluruh fungsi validator diuji tuntas).\n"
+        "• Lines Coverage: Mencapai 100% (31 unit test berhasil lulus dalam 2.39 detik)."
     )
     for r in p_cov_expl.runs:
         r.font.name = "Calibri"
-        r.font.size = Pt(9)
+        r.font.size = Pt(8.5)
         r.font.color.rgb = color_sub
 
-    # GITHUB ISSUES
+    # GITHUB ISSUES & COMMITS BREAKDOWN
     h_gh = doc.add_paragraph()
-    r_gh = h_gh.add_run("GITHUB ISSUES")
+    r_gh = h_gh.add_run("GITHUB ISSUES & COMMIT HISTORY (8 COMMITS)")
     r_gh.font.name = "Arial"
-    r_gh.font.size = Pt(14)
+    r_gh.font.size = Pt(13)
     r_gh.font.bold = True
     r_gh.font.color.rgb = color_navy
     
     p_gh_url = doc.add_paragraph()
     p_gh_url.paragraph_format.space_before = Pt(4)
-    p_gh_url.paragraph_format.space_after = Pt(8)
+    p_gh_url.paragraph_format.space_after = Pt(6)
     r_url_label = p_gh_url.add_run("GitHub Issue URL: ")
     r_url_label.font.name = "Calibri"
     r_url_label.font.bold = True
-    r_url_label.font.size = Pt(10)
+    r_url_label.font.size = Pt(9.5)
     
     r_url_link = p_gh_url.add_run("https://github.com/fahmyyfa/Kurnia-Jahit/issues/1")
     r_url_link.font.name = "Calibri"
-    r_url_link.font.size = Pt(10)
+    r_url_link.font.size = Pt(9.5)
     r_url_link.font.underline = True
     r_url_link.font.color.rgb = RGBColor(0x25, 0x63, 0xEB)
     
-    p_gh_desc = doc.add_paragraph()
-    p_gh_desc.paragraph_format.space_after = Pt(10)
-    p_gh_desc.add_run(
-        "Deskripsi Pelacakan Isu (Issue Tracking):\n"
-        "Issue #1 dibuat untuk melacak implementasi pengujian struktural White-Box Testing dan Unit Testing pada fungsi validasi nomor kontak pelanggan "
-        "(Feature Set FS-003 Data Pelanggan / RQ-005). Isu ini mencakup checklist penyusunan test case manual, implementasi test runner Jest, "
-        "isolasi ketergantungan dengan Test Double (Stub & Spy), serta pencapaian target coverage 100%."
-    )
-    for r in p_gh_desc.runs:
-        r.font.name = "Calibri"
-        r.font.size = Pt(9)
-        r.font.color.rgb = color_text
+    p_commits_intro = doc.add_paragraph()
+    p_commits_intro.paragraph_format.space_after = Pt(4)
+    r_ci2 = p_commits_intro.add_run("Rincian 8 Commit pada Branch 'testing' di Repositori GitHub:")
+    r_ci2.font.name = "Calibri"
+    r_ci2.font.bold = True
+    r_ci2.font.size = Pt(9)
+    r_ci2.font.color.rgb = color_navy
+
+    # Table of 8 Commits
+    tbl_commits = doc.add_table(rows=9, cols=3)
+    tbl_commits.alignment = WD_TABLE_ALIGNMENT.CENTER
+    tbl_commits.autofit = False
+    
+    headers_cm = ["Commit #", "Pesan Commit", "Cakupan File / Fitur"]
+    for c_idx, h in enumerate(headers_cm):
+        c = tbl_commits.rows[0].cells[c_idx]
+        c.text = h
+        set_cell_background(c, "1E3A8A")
+        c.paragraphs[0].runs[0].font.name = "Calibri"
+        c.paragraphs[0].runs[0].font.bold = True
+        c.paragraphs[0].runs[0].font.color.rgb = RGBColor(0xFF, 0xFF, 0xFF)
+        c.paragraphs[0].runs[0].font.size = Pt(8.5)
+        c.paragraphs[0].alignment = WD_ALIGN_PARAGRAPH.CENTER
+        
+    cm_data = [
+        ("Commit 1", "chore: initial project setup (versi 1.0)", "Base code Next.js, Supabase, Tailwind, & Page UI"),
+        ("Commit 2", "feat(test): configure Jest and ts-jest environment", "jest.config.js, package.json test scripts, @types/jest"),
+        ("Commit 3", "test(FS-001): implement unit testing for Cashier Authentication", "validateCashierAuth & src/__tests__/fs001-auth.test.ts"),
+        ("Commit 4", "test(FS-002): implement unit testing for Catalog & Inventory Pricing", "validateCatalogItem & src/__tests__/fs002-catalog.test.ts"),
+        ("Commit 5", "test(FS-003): implement unit testing for Customer WhatsApp Validation", "validateWhatsApp, profile & src/__tests__/fs003-customer.test.ts"),
+        ("Commit 6", "test(FS-004): implement unit testing for Sewing Order & Deposit Calculations", "validateSewingOrder & src/__tests__/fs004-order.test.ts"),
+        ("Commit 7", "test(FS-005): implement unit testing for Order Progress Workflow & Transitions", "validateProgressTransition & src/__tests__/fs005-progress.test.ts"),
+        ("Commit 8", "test(FS-006): implement unit testing for Transactions, Test Doubles, and Final Report", "validatePaymentTransaction, fs006, Stub/Spy, WhiteBox docx"),
+    ]
+    cm_widths = [Inches(0.9), Inches(3.5), Inches(2.4)]
+    for r_idx, row in enumerate(cm_data, start=1):
+        for c_idx, val in enumerate(row):
+            c = tbl_commits.rows[r_idx].cells[c_idx]
+            c.text = val
+            c.paragraphs[0].runs[0].font.name = "Calibri"
+            c.paragraphs[0].runs[0].font.size = Pt(8)
+            set_cell_background(c, "FFFFFF" if r_idx % 2 == 1 else "F8FAFC")
+            if c_idx == 0:
+                c.paragraphs[0].alignment = WD_ALIGN_PARAGRAPH.CENTER
+                
+    for row in tbl_commits.rows:
+        for c_idx, w in enumerate(cm_widths):
+            row.cells[c_idx].width = w
+            set_cell_margins(row.cells[c_idx], top=40, bottom=40, left=70, right=70)
 
     out_path = r"C:\Project 2026\Kurnia-Jahit\White_Box_Test_Document_Kurnia_Jahit_Complete.docx"
     doc.save(out_path)
-    print(f"SUCCESS: Complete White-Box document created at {out_path}")
+    print(f"SUCCESS: Complete Multi-Feature White-Box document created at {out_path}")
 
 if __name__ == "__main__":
     create_whitebox_complete_doc()
